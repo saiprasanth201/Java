@@ -1,0 +1,36 @@
+{
+  "info": {"name": "FakeStore + Product CRUD API", "_postman_id": "a8d8e3e0-4b47-4f0c-a2c2-0e9c3d3e1f12", "description": "Tests local Product CRUD, validation, pagination, and FakeStore proxy endpoints.", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "variable": [{"key":"baseUrl","value":"http://localhost:8080"},{"key":"productId","value":"1"}],
+  "item": [
+    {"name":"Local Product CRUD","item":[
+      {"name":"Create Product (201)","event":[{"listen":"test","script":{"exec":["pm.test('Created', () => pm.response.to.have.status(201));","const body = pm.response.json();","pm.collectionVariables.set('productId', body.id);"]}}],"request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{
+  "title": "Wireless Mouse",
+  "price": 799.00,
+  "description": "Ergonomic wireless mouse",
+  "category": "electronics",
+  "image": "https://example.com/mouse.png"
+}","options":{"raw":{"language":"json"}}},"url":"{{baseUrl}}/api/products"}},
+      {"name":"Get All Products - Paginated","request":{"method":"GET","url":"{{baseUrl}}/api/products?page=0&size=10&sortBy=id&direction=asc"}},
+      {"name":"Get Product By ID","request":{"method":"GET","url":"{{baseUrl}}/api/products/{{productId}}"}},
+      {"name":"Update Product (200)","request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{
+  "title": "Updated Wireless Mouse",
+  "price": 899.00,
+  "description": "Updated ergonomic wireless mouse",
+  "category": "electronics",
+  "image": "https://example.com/mouse-v2.png"
+}","options":{"raw":{"language":"json"}}},"url":"{{baseUrl}}/api/products/{{productId}}"}},
+      {"name":"Invalid Product - Validation 400","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{
+  "title": "",
+  "price": -10,
+  "description": "",
+  "category": ""
+}","options":{"raw":{"language":"json"}}},"url":"{{baseUrl}}/api/products"}},
+      {"name":"Delete Product (204)","request":{"method":"DELETE","url":"{{baseUrl}}/api/products/{{productId}}"}},
+      {"name":"Get Deleted Product - Not Found 404","request":{"method":"GET","url":"{{baseUrl}}/api/products/{{productId}}"}}
+    ]},
+    {"name":"FakeStore External API","item":[
+      {"name":"Get All FakeStore Products","request":{"method":"GET","url":"{{baseUrl}}/api/fakestore/products"}},
+      {"name":"Get FakeStore Product By ID","request":{"method":"GET","url":"{{baseUrl}}/api/fakestore/products/1"}}
+    ]}
+  ]
+}
